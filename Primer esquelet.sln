@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "esquelet", "esquelet.vcxproj", "{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Debug|x64.ActiveCfg = Debug|x64
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Debug|x64.Build.0 = Debug|x64
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Debug|x86.ActiveCfg = Debug|Win32
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Debug|x86.Build.0 = Debug|Win32
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Release|x64.ActiveCfg = Release|x64
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Release|x64.Build.0 = Release|x64
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Release|x86.ActiveCfg = Release|Win32
+		{97200F9A-17BA-4492-B6E3-1F80E4AFFEFA}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9D5C9089-7BF8-4FB5-BE26-87BE02B959DA}
+	EndGlobalSection
+EndGlobal
