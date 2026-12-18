@@ -1,0 +1,379 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <functional>
+
+using namespace std;
+
+
+// CLASSE JUGADOR
+
+class Jugador {
+private:
+    string nom;
+    int id;
+    int edat;
+    int dorsal;
+
+public:
+    Jugador(string nom, int id, int edat, int dorsal)
+        : nom(nom), id(id), edat(edat), dorsal(dorsal) {
+    }
+
+    string getNom() const {
+        return nom;
+    }
+
+    // NOU - Getters
+
+    int getId() const {
+        return id;
+    }
+
+    int getEdat() const {
+        return edat;
+    }
+
+    int getDorsal() const {
+        return dorsal;
+    }
+
+    // NOU - Setters
+
+    void setNom(string nouNom) {
+        nom = nouNom;
+    }
+
+    void setEdat(int novaEdat) {
+        if (novaEdat > 0) {
+            edat = novaEdat;
+        }
+    }
+
+    void setDorsal(int nouDorsal) {
+        if (nouDorsal > 0) {
+            dorsal = nouDorsal;
+        }
+    }
+
+    virtual void ferPassada() = 0;
+
+    // NOU - Metode virtual pur per calcular el rendiment
+
+    virtual double calcularRendiment() const = 0;
+
+    virtual ~Jugador() = default;
+};
+
+
+// CLASSE PORTER
+
+class Porter : public Jugador {
+private:
+    int reflexos;
+    int aturades;
+    int precisioServei;
+
+public:
+    Porter(string nom, int id, int edat, int dorsal,
+        int reflexos, int aturades, int precisioServei)
+        : Jugador(nom, id, edat, dorsal),
+        reflexos(reflexos),
+        aturades(aturades),
+        precisioServei(precisioServei) {
+    }
+
+    void ferPassada() override {
+        cout << getNom() << " fa una passada des de la porteria." << endl;
+    }
+
+    // NOU - Calcular la mitjana de les habilitats del porter
+
+    double calcularRendiment() const override {
+        return (reflexos + aturades + precisioServei) / 3.0;
+    }
+};
+
+
+// CLASSE JUGADOR DE CAMP
+
+class JugadorCamp : public Jugador {
+private:
+    int velocitat;
+    int llancament;
+    int passada;
+    int defensa;
+
+public:
+    JugadorCamp(string nom, int id, int edat, int dorsal,
+        int velocitat, int llancament,
+        int passada, int defensa)
+        : Jugador(nom, id, edat, dorsal),
+        velocitat(velocitat),
+        llancament(llancament),
+        passada(passada),
+        defensa(defensa) {
+    }
+
+    void ferPassada() override {
+        cout << getNom() << " fa una passada." << endl;
+    }
+
+    // NOU - Calcular la mitjana de les habilitats del jugador
+
+    double calcularRendiment() const override {
+        return (velocitat + llancament + passada + defensa) / 4.0;
+    }
+};
+
+
+// CLASSE ENTRENADOR
+
+class Entrenador {
+private:
+    string nom;
+    int edat;
+
+public:
+    Entrenador(string nom, int edat)
+        : nom(nom), edat(edat) {
+    }
+
+    string getNom() const {
+        return nom;
+    }
+};
+
+
+// CLASSE EQUIP
+
+class Equip {
+private:
+    int id;
+    string nom;
+    bool esNpc;
+    vector<reference_wrapper<Jugador>> plantell;
+    Entrenador& entrenador;
+
+public:
+    Equip(int id, string nom, bool esNpc,
+        Entrenador& entrenador)
+        : id(id), nom(nom), esNpc(esNpc),
+        entrenador(entrenador) {
+    }
+
+    string getNom() const {
+        return nom;
+    }
+
+    void afegirJugadors(Jugador& jugador) {
+        plantell.push_back(jugador);
+    }
+
+    // NOU - Calcular el rendiment mitja de l'equip
+
+    double calcularRendimentEquip() const {
+
+        if (plantell.empty()) {
+            return 0;
+        }
+
+        double rendimentTotal = 0;
+
+        for (const Jugador& jugador : plantell) {
+            rendimentTotal += jugador.calcularRendiment();
+        }
+
+        return rendimentTotal / plantell.size();
+    }
+
+    void mostrarPlantilla() const {
+        cout << "Equip: " << nom << endl;
+        cout << "Entrenador: " << entrenador.getNom() << endl;
+
+        cout << "Jugadors:" << endl;
+
+        for (const Jugador& jugador : plantell) {
+            cout << "- " << jugador.getNom() << endl;
+        }
+
+        // NOU - Mostrar el rendiment de l'equip
+
+        cout << "Rendiment de l'equip: "
+            << calcularRendimentEquip() << endl;
+    }
+};
+
+
+// CLASSE PARTIT
+
+class Partit {
+private:
+
+    // MODIFICAT - Substituim els punters per referencies
+
+    Equip& local;
+    Equip& visitant;
+
+    int golsLocal = 0;
+    int golsVisitants = 0;
+
+public:
+
+    // MODIFICAT - Constructor adaptat a les referencies
+
+    Partit(Equip& local, Equip& visitant)
+        : local(local), visitant(visitant) {
+    }
+
+    // PENDENT - Simular segons el rendiment dels equips
+
+    void simularPartit() {
+        golsLocal = 25;
+        golsVisitants = 21;
+    }
+
+    // MODIFICAT - Utilitzem "." en comptes de "->"
+
+    void mostrarResultat() const {
+        cout << local.getNom() << " "
+            << golsLocal << " - "
+            << golsVisitants << " "
+            << visitant.getNom() << endl;
+    }
+};
+
+
+// CLASSE LLIGA
+
+class Lliga {
+private:
+    string nom;
+    vector<reference_wrapper<Equip>> equips;
+    vector<Partit> partits;
+
+public:
+
+    // NOU - Constructor de la lliga
+
+    Lliga(string nom) : nom(nom) {
+    }
+
+    // NOU - Getter del nom de la lliga
+
+    string getNom() const {
+        return nom;
+    }
+
+    // MODIFICAT - Afegir un equip a la lliga
+
+    void afegirEquip(Equip& equip) {
+        equips.push_back(equip);
+    }
+
+    // NOU - Mostrar els equips de la lliga
+
+    void mostrarEquips() const {
+
+        cout << "Lliga: " << nom << endl;
+
+        for (const Equip& equip : equips) {
+            cout << equip.getNom() << endl;
+        }
+    }
+
+    // PENDENT
+
+    void crearPartit() {
+
+    }
+
+    // PENDENT
+
+    void mostrarClassificacio() {
+
+    }
+};
+
+
+// CLASSE TEMPORADA
+
+class Temporada {
+private:
+    int any;
+    vector<Lliga> lligues;
+    vector<Equip> equips;
+    vector<Partit*> partits;
+
+public:
+
+    // PENDENT
+
+    void crearLliga() {
+
+    }
+
+    // PENDENT
+
+    void iniciarTemporada() {
+
+    }
+};
+
+
+// PROGRAMA PRINCIPAL
+
+int main() {
+
+    Porter porter("Marc", 1, 22, 1, 80, 85, 75);
+
+    JugadorCamp jugador1("Pol", 2, 21, 10,
+        90, 80, 85, 70);
+
+    JugadorCamp jugador2("Pau", 3, 20, 7,
+        85, 90, 75, 80);
+
+    Entrenador entrenador("Jordi", 45);
+
+    Equip equip(1, "Barcelona", false, entrenador);
+
+    equip.afegirJugadors(porter);
+    equip.afegirJugadors(jugador1);
+    equip.afegirJugadors(jugador2);
+
+    equip.mostrarPlantilla();
+
+    Entrenador entrenador2("Pere", 50);
+
+    Equip equip2(2, "Terrassa", true, entrenador2);
+
+    Partit partit(equip, equip2);
+
+    partit.simularPartit();
+    partit.mostrarResultat();
+
+
+    // NOU - Comprovar el rendiment dels jugadors i equips
+
+    cout << endl;
+
+    cout << "Rendiment de Pol: "
+        << jugador1.calcularRendiment() << endl;
+
+    cout << "Rendiment del Barcelona: "
+        << equip.calcularRendimentEquip() << endl;
+
+    cout << endl;
+
+
+    // NOU - Crear una lliga i afegir els equips
+
+    Lliga lliga("Lliga Catalana");
+
+    lliga.afegirEquip(equip);
+    lliga.afegirEquip(equip2);
+
+    lliga.mostrarEquips();
+
+    return 0;
+}
